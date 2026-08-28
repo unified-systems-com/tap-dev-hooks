@@ -1,0 +1,32 @@
+# CODEOWNERS — this repository exists to be reviewed by someone other than its author.
+#
+# Everything here is vendored into consuming repositories and RUNS ON DEVELOPERS'
+# MACHINES: git hooks, an agent hook, and the script it points at. That is why the
+# content lives in its own repository at all. Write access to a repo is repo-wide and
+# cannot be scoped to a path, so a second reviewer added directly to `tap` would gain
+# approval rights over all of `tap` — buying a control over three paths with a
+# capability over everything. Shrinking the repository to the reviewed surface is what
+# makes the grant proportionate. Spec: unified-systems-com/tap ::
+# specs/spec-dev-local-execution.md (req-dev-localexec-elevated-review).
+#
+# THE RULE THIS FILE EXISTS TO ENFORCE: the identity that WRITES the code is not in the
+# set that APPROVES it. @notgeorge is the authoring identity and is deliberately absent
+# below. GitHub already forbids approving your own pull request; excluding the author
+# from the owner set additionally closes the case where a change is authored by one of
+# the maintainer's accounts and approved by another.
+#
+# HONEST STATUS (req-sec-honest-risk): @criticalsec is a second account of the same
+# human, held on a separate device. That is second-DEVICE attestation, not second-PERSON
+# review — it answers "is this really you", not "is this a good idea". It is the interim
+# state, not the goal. The goal is a genuinely independent reviewer, tracked at
+# unified-systems-com/tap#220; when one exists, add them here and this comment changes.
+# Do NOT add a third account of the same person and call the tier satisfied.
+#
+# PRECONDITIONS, or this file is decoration:
+#   1. Every owner listed below must have WRITE access to THIS repository. GitHub
+#      silently ignores an owner it cannot resolve, and the path then reads as owned
+#      while being unprotected.
+#   2. "Require review from Code Owners" must be enabled on the default branch.
+#   3. No bypass actors on the ruleset. An admin who can bypass is not reviewed.
+
+*                                        @criticalsec

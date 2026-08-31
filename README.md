@@ -77,3 +77,5 @@ here under the owners above.
 Developers then install the hooks deliberately (`scripts/hooks-install` in the consumer);
 cloning never arms them, and a later change to this content revokes that consent until
 the developer approves again.
+
+<!-- probe: verifying the code-owner review gate binds; branch deleted immediately -->

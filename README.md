@@ -25,7 +25,7 @@ vendoring is a straight copy with no mapping table to drift.
 
 | path | what it does | can it fail a commit? |
 | --- | --- | --- |
-| `payload/.githooks/pre-commit` | scans **staged** content for credential shapes | yes — refuses the commit |
+| `payload/.githooks/pre-commit` | scans **staged** content for credential shapes, then checks that host-runnable modules parse on the oldest supported interpreter | yes — refuses the commit |
 | `payload/.githooks/precommit_secret_scan.py` | the scanner itself; stdlib-only | yes |
 | `payload/.githooks/prepare-commit-msg` | applies the committer's own DCO `Signed-off-by` | no |
 | `payload/.githooks/_consent_check.sh` | the re-consent check every hook calls first | no |

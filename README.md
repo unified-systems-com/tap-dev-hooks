@@ -33,8 +33,14 @@ vendoring is a straight copy with no mapping table to drift.
 | `payload/.githooks/_clear_mypy_cache.sh` | sourced helper for the three above | no |
 | `payload/.claude/settings.json` | agent hook config — a pointer, never logic | no |
 | `payload/scripts/hooks/pr-triage-nudge` | the script that pointer names | no |
+| `payload/scripts/hooks/pr-merge-gate` | refuses a PR merge while its AI review carries findings nobody answered | no — but it **denies the tool call** |
 
-None of them reach the network.
+None of them reach the network, with one deliberate exception: `pr-merge-gate` shells out to
+`gh` to read the review of the PR you are merging. It does that **only** for a merge command,
+it reads, and it never executes the command it matched. It is also the only file here allowed
+to stop you: every other hook either advises or scans your own staged content, while this one
+denies a merge that would outrun its review. `TAP_PR_MERGE_GATE=off` on the call overrides it,
+and every denial says so.
 
 ## Why this is TAP-specific and not org-wide machinery
 
